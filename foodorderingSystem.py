@@ -40,31 +40,32 @@ class Order:
             if self.food ==[]:
                    print("No food avaliable yet")
                    self.takeOrder()          
-            
             else:
-               order=input("Hello what will you like to order to day")
-               if order not in self.food:
-                  print(f"Sorry there is no {order} in menu") 
-                  self.takeOrder() 
-               else: 
-                  name=input("Enter your name ")
-                  address=input("Enter your location ")
-                  phone=input("Enter your phone number ")
-                  print("Your order is on the way 😊")
-                  print("Thanks for ordering from Auntie Maggie's Resturant")
-                  self.OrderName.append(name)
-                  self.order.append(order)
-                  self.location.append(address)
-                  self.takeOrder()
-                  
-                 
+             print(" ")
+             print("Menu")
+             for i in range(len(self.food)):
+                 print((f'{1+i}')+(f".{self.food[i]}"))
+             order=int(input("Hello what will you like to order to day"))
+             name=input("Enter your name ")
+             address=input("Enter your location ")
+             phone=input("Enter your phone number ")
+             print("Your order is on the way 😊")
+             print("Thanks for ordering from Auntie Maggie's Resturant")
+             self.OrderName.append(name) 
+             self.order.append(self.food[order-1])
+             self.location.append(address)
+             self.takeOrder()
+      
     def addfood(self):
       count=(input("Enter the number of foods you are addding today:"))                                                                        
       try:
          count=int(count)
          for i  in range(count): 
              my_take=input("Add foods here:") .lower()  
-             self.food.append(my_take) 
+             if my_take in self.food:
+                 print(f"{my_take} is already in stock")
+             elif my_take not in self.food:   
+              self.food.append(my_take) 
          print("Menu Updated")
          for i in range(len(self.food)):
                print((f'{1+i}')+(f".{self.food[i]}"))
@@ -88,39 +89,23 @@ class Order:
             for i in range(len(self.food)): 
                   print(self.food[i])
        elif take_option=="2":  
-            print("*"*10)
-            print("Todays Menu")
-            print("*"*10)
-            count=int(input("How many food stuffs do you have today:"))
-            print(f" \n \nThis are the food stuffs already in stock  ")
-            for i in range(len(self.food)): 
-             print(self.food[i])                                
-            for i  in range(count):
-             take_food=(input("Enter the food stuffs avaible today "))
-            if take_food in self.food:  
-             print(take_food==self.food)                
-             self.food.remove(take_food)
-            else:
-             self.food.append(take_food)      
-            print("This are the food stuffs availble today ",format(self.food))
+            self.addfood()
        elif take_option=="3":
             self.loopThrough()
-            take_remove=input("\n What will you like to remove:")
-            if take_remove not in self.food:
-             print(f"{take_remove} is not on menu")
-            else:
-             self.food.remove(take_remove)
-            print(f"{take_remove} has been removed sucessfully ")
+            take_remove=int(input("\n What will you like to remove:"))
+            self.food.remove(self.food[take_remove-1])
+            print("removed sucessfully ")
             for i in range(len(self.food)):
              print((f'{1+i}')+(f".{self.food[i]}"))        
        elif take_option=="4":
-            if self.order!=[]:
+          if self.order==[]:
+           print("No orders yet ") 
+          else:
              combine=list(zip(self.order,self.OrderName,self.location))
-            print("| Order   | Name | Location |")
-            for i in range(len(self.order)):
-             print((f'{1+i}')+(f".{combine[i]}"))      
-            else:
-                  print("No orders yet ")   
+             print("| Order   | Name | Location |")
+             for i in range(len(self.order)):
+              print((f'{1+i}')+(f".{combine[i]}"))       
+         
        elif take_option=="5":
             self.takeOrder()              
        else:
